@@ -1,0 +1,169 @@
+import discord
+import random
+import os
+import requests
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.members = True
+intents.message_content = True
+
+bot = commands.Bot(
+    command_prefix='$',
+    description='Meu bot',
+    intents=intents
+)
+
+
+@bot.event
+async def on_ready():
+    print(f'Fizemos login como {bot.user}')
+
+
+@bot.event
+async def on_message(message):
+    if message.author == bot.user:
+        return
+
+    if message.content.startswith('$hello'):
+        await message.channel.send('Hello!')
+
+    elif message.content.startswith('$bye'):
+        await message.channel.send('\U0001f642')
+
+    elif not message.content.startswith('$'):
+        await message.channel.send(message.content)
+
+    await bot.process_commands(message)
+
+
+@bot.command()
+async def add(ctx, left: int, right: int):
+    await ctx.send(left + right)
+
+
+@bot.command()
+async def roll(ctx, dice: str):
+    try:
+        rolls, limit = map(int, dice.split('d'))
+    except ValueError:
+        await ctx.send('Format has to be in NdN!')
+        return
+
+    result = ', '.join(
+        str(random.randint(1, limit))
+        for _ in range(rolls)
+    )
+    await ctx.send(result)
+
+
+@bot.command()
+async def choose(ctx, *choices: str):
+    if choices:
+        await ctx.send(random.choice(choices))
+
+
+@bot.command()
+async def repeat(ctx, times: int, content='repeating...'):
+    for _ in range(times):
+        await ctx.send(content)
+
+
+@bot.command()
+async def joined(ctx, member: discord.Member):
+    await ctx.send(
+        f'{member.name} joined {discord.utils.format_dt(member.joined_at)}'
+    )
+
+
+@bot.group()
+async def cool(ctx):
+    if ctx.invoked_subcommand is None:
+        await ctx.send(f'No, {ctx.subcommand_passed} is not cool')
+
+
+@cool.command(name='bot')
+async def _bot(ctx):
+    await ctx.send('Yes, the bot is cool.')
+
+
+@bot.command()
+async def meme(ctx):
+    imagens = ['mem1.png', 'mem2.png', 'mem3.png']
+
+    escolha = random.choices(
+        imagens,
+        weights=[8, 8, 1],
+        k=1
+    )[0]
+
+    with open(f'images/{escolha}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(file=picture)
+
+    if escolha == 'mem3.png':
+        await ctx.send('🌟 MEME RARO!')
+
+
+def get_duck_image_url():
+    url = 'https://random-d.uk/api/random'
+    res = requests.get(url)
+    data = res.json()
+    return data['url']
+
+
+@bot.command()
+async def duck(ctx):
+    image_url = get_duck_image_url()
+    await ctx.send(image_url)
+
+
+@bot.command()
+async def eco(ctx, *, item=None):
+    ideias = {
+        'carrinho': {
+            'materiais': 'Latinha, tampinhas, palitos e barbante.',
+            'como_fazer': 'Com ajuda de um adulto, prepare a latinha sem bordas cortantes. Use as tampinhas como rodas e os palitos como eixos.'
+        },
+        'pião': {
+            'materiais': 'Tampinha de garrafa e um palito sem ponta.',
+            'como_fazer': 'Faça um pequeno furo na tampinha com ajuda de um adulto e encaixe o palito para criar seu pião.'
+        },
+        'vaso': {
+            'materiais': 'Garrafa PET, terra e sementes.',
+            'como_fazer': 'Com ajuda de um adulto, corte a garrafa e utilize uma das partes como vaso para plantar sementes.'
+        },
+        'porta-lápis': {
+            'materiais': 'Rolo de papelão, papel usado e cola.',
+            'como_fazer': 'Decore o rolo de papelão com papel reaproveitado e utilize-o para guardar lápis.'
+        }
+    }
+
+    if item is None:
+        await ctx.send(
+            '🌱 **Assistente Ecológico**\n'
+            'Escolha uma ideia de artesanato:\n'
+            '`$eco carrinho`\n'
+            '`$eco pião`\n'
+            '`$eco vaso`\n'
+            '`$eco porta-lápis`'
+        )
+        return
+
+    if item.lower() not in ideias:
+        await ctx.send(
+            'Não encontrei essa ideia! Digite `$eco` para ver as opções.'
+        )
+        return
+
+    ideia = ideias[item.lower()]
+
+    await ctx.send(
+        f'🌍 **Projeto: {item.title()}**\n\n'
+        f'🧰 **Materiais:** {ideia["materiais"]}\n\n'
+        f'✂️ **Como fazer:** {ideia["como_fazer"]}\n\n'
+        '♻️ Reaproveite materiais e ajude o meio ambiente!'
+    )
+
+
+bot.run('token')
