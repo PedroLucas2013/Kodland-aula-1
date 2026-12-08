@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>my page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Meu nome é Pedro</h1>
+    <p>Quero aprender a programar em Python.</p>
+
+    <h2>O que eu vou aprender?</h2>
+    <ul>
+        <li>Vai ser legal aprender html</li>
+        <li>E este é o segundo elemento.</li>
+    </ul>
+
+    <img src="gato.jpeg" alt="Image 1">
+
+    <h2>Previsão do tempo em Goiânia</h2>
+
+    <iframe src="https://www.meteoblue.com/en/weather/widget/daily/goi%c3%a2nia_brazil_3462377?geoloc=fixed&tempunit=CELSIUS&windunit=KILOMETER_PER_HOUR&precipunit=MILLIMETER&days=4&coloured=coloured&pictoicon=1&maxtemperature=1&mintemperature=1&windspeed=1&windgust=0&winddirection=1&uv=0&humidity=0&precipitation=1&precipitationprobability=1&spot=1&pressure=0&layout=light&user_key=1d0137505ff654eb&embed_key=0ddce9b5fc0b6c6a&sig=ccc2207bfa8dfb0fa1ee4525e00d3761ef86beadb0f81b8b582a6a2002c187f4"
+        frameborder="0"
+        scrolling="NO"
+        allowtransparency="true"
+        sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        style="width: 216px;height: 349px;border: 0;overflow: hidden;">
+    </iframe>
+
+    <div>
+        <a href="https://www.meteoblue.com/en/weather/week/index" target="_blank" rel="noopener">meteoblue</a>
+    </div>
+</body>
+</html>
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background-color: #FFFFFF;
+    color: #333333;
+}
+
+h1 {
+    color: #5988FF;
+    font-size: 28px;
+    font-family: 'Inter', sans-serif;
+}
+
+h1:hover {
+    animation: color-change 3s infinite;
+}
+
+h2 {
+    color: #FD98FB;
+    font-size: 22px;
+}
+
+p {
+    color: #333333;
+}
+
+ul {
+    background-color: #D6FF6B;
+    border: 2px solid #5988FF;
+}
+
+li {
+    color: #333333;
+}
+
+img {
+    border: 3px solid #FD98FB;
+}
+
+@keyframes color-change {
+    0% {
+        color: #5988FF;
+    }
+
+    50% {
+        color: #FD98FB;
+    }
+
+    100% {
+        color: #5988FF;
+    }
+}
