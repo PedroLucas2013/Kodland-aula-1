@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>my page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Meu nome é Pedro</h1>
+    <p>Quero aprender a programar em Python.</p>
+
+    <h2>O que eu vou aprender?</h2>
+    <ul>
+        <li>Vai ser legal aprender html</li>
+        <li>E este é o segundo elemento.</li>
+    </ul>
+
+    <img src="gato.jpeg" alt="Image 1">
+</body>
+</html>
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background-color: #FFFFFF;
+    color: #333333;
+}
+
+h1 {
+    color: #5988FF;
+    font-size: 28px;
+    font-family: 'Inter', sans-serif;
+}
+
+h2 {
+    color: #FD98FB;
+    font-size: 22px;
+    text-decoration-color: #D6FF6B;
+}
+
+p {
+    color: #333333;
+}
+
+ul {
+    background-color: #D6FF6B;
+    border: 2px solid #5988FF;
+}
+
+li {
+    color: #333333;
+}
+
+img {
+    border: 3px solid #FD98FB;
+}
